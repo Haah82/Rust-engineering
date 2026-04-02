@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cubic Equation Solver - Numerical Methods</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <div>
+                    <h1>🔢 Giải Phương Trình Bậc 3</h1>
+                    <p class="subtitle">Sử dụng 3 phương pháp: Bisection, Newton-Raphson, Fixed-Point Iteration</p>
+                </div>
+                <div class="theme-switcher">
+                    <button class="theme-btn" data-theme="light" title="Light Mode">☀️</button>
+                    <button class="theme-btn" data-theme="dark" title="Dark Mode">🌙</button>
+                    <button class="theme-btn" data-theme="auto" title="System Default">💻</button>
+                </div>
+            </div>
+        </header>
+
+        <div class="content">
+            <!-- Left Sidebar: Input Section -->
+            <aside class="sidebar">
+                <div class="card">
+                    <h2>📝 Nhập Phương Trình</h2>
+                <p class="equation-display">
+                    f(x) = <span class="coefficient">a</span>x³ + 
+                    <span class="coefficient">b</span>x² + 
+                    <span class="coefficient">c</span>x + 
+                    <span class="coefficient">d</span> = 0
+                </p>
+                
+                <div class="input-grid">
+                    <div class="input-group">
+                        <label for="coef-a">Hệ số a:</label>
+                        <input type="number" id="coef-a" value="1" step="0.1">
+                    </div>
+                    <div class="input-group">
+                        <label for="coef-b">Hệ số b:</label>
+                        <input type="number" id="coef-b" value="-6" step="0.1">
+                    </div>
+                    <div class="input-group">
+                        <label for="coef-c">Hệ số c:</label>
+                        <input type="number" id="coef-c" value="11" step="0.1">
+                    </div>
+                    <div class="input-group">
+                        <label for="coef-d">Hệ số d:</label>
+                        <input type="number" id="coef-d" value="-6" step="0.1">
+                    </div>
+                </div>
+
+                <div class="input-grid">
+                    <div class="input-group">
+                        <label for="x-min">X min (đồ thị):</label>
+                        <input type="number" id="x-min" value="-5" step="0.5">
+                    </div>
+                    <div class="input-group">
+                        <label for="x-max">X max (đồ thị):</label>
+                        <input type="number" id="x-max" value="5" step="0.5">
+                    </div>
+                    <div class="input-group">
+                        <label for="x0">x₀ (giá trị ban đầu):</label>
+                        <input type="number" id="x0" value="0" step="0.1">
+                    </div>
+                    <div class="input-group">
+                        <label for="tolerance">Tolerance (ε):</label>
+                        <input type="number" id="tolerance" value="0.0001" step="0.0001">
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button id="solve-bisection" class="btn btn-primary">
+                        🔄 Bisection
+                    </button>
+                    <button id="solve-newton" class="btn btn-success">
+                        📐 Newton-Raphson
+                    </button>
+                    <button id="solve-fixed" class="btn btn-warning">
+                        🎯 Fixed-Point
+                    </button>
+                    <button id="solve-all" class="btn btn-accent">
+                        ⚡ Giải Tất Cả
+                    </button>
+                </div>
+                </div>
+            </aside>
+
+            <!-- Right Main: Charts and Results -->
+            <main class="main-content">
+                <!-- Function Plot -->
+                <div class="card">
+                <h2>📊 Đồ Thị Hàm Số f(x)</h2>
+                <canvas id="function-chart"></canvas>
+            </div>
+
+            <!-- Results Section -->
+            <div class="card" id="results-container" style="display: none;">
+                <h2>✅ Kết Quả</h2>
+                <div id="results-content"></div>
+            </div>
+
+            <!-- Convergence Chart -->
+            <div class="card" id="convergence-container" style="display: none;">
+                <h2>📈 Quá Trình Hội Tụ</h2>
+                <canvas id="convergence-chart"></canvas>
+            </div>
+
+            <!-- Comparison Table -->
+            <div class="card" id="comparison-container" style="display: none;">
+                <h2>📋 So Sánh Các Phương Pháp</h2>
+                <table id="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Phương Pháp</th>
+                            <th>Nghiệm (x)</th>
+                            <th>f(x)</th>
+                            <th>Số Vòng Lặp</th>
+                            <th>Hội Tụ</th>
+                        </tr>
+                    </thead>
+                    <tbody id="comparison-tbody"></tbody>
+                </table>
+                </div>
+            </main>
+        </div>
+
+        <footer>
+            <p>🦀 Powered by Rust + WebAssembly | 🎨 Visualization with Chart.js</p>
+        </footer>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
